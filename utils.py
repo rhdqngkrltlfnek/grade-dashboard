@@ -1,5 +1,6 @@
 # utils.py -- 성적 분석 함수 모음
-# pandas, matplotlib 사용하지 않음
+#   (함수 이름과 매개변수는 바꾸지 마세요. 내용만 고치세요.)
+#   ※ 각 함수가 정확히 어떻게 동작해야 하는지는 '문제지(정상 동작 명세)'를 따르세요.
 
 GPA_TABLE = {"A": 4.5, "B": 4.0, "C": 3.0, "D": 2.0, "F": 0.0}
 
@@ -41,7 +42,6 @@ def subject_average(students, subject):
     total = 0
     for stu in students:
         total += stu[subject]
-
     return total / len(students)
 
 
@@ -54,25 +54,21 @@ def subject_top(students, subject):
     for stu in students:
         if stu[subject] > top:
             top = stu[subject]
-
     return top
 
 
 def grade_distribution(students):
     """학점별 인원."""
     dist = {"A": 0, "B": 0, "C": 0, "D": 0, "F": 0}
-
     for stu in students:
-        avg = average_score(stu)
-        grade = to_grade(avg)
-        dist[grade] += 1
-
+        g = to_grade(average_score(stu))
+        dist[g] += 1
     return dist
 
 
 def rank_list(students):
-    """총점 기준 내림차순 정렬."""
-    return sorted(students, key=lambda stu: total_score(stu), reverse=True)
+    """총점 기준 정렬."""
+    return sorted(students, key=lambda s: total_score(s), reverse=True)
 
 
 def pass_rate(students, cutoff=60):
@@ -84,5 +80,4 @@ def pass_rate(students, cutoff=60):
     for stu in students:
         if average_score(stu) >= cutoff:
             count += 1
-
     return count / len(students) * 100
